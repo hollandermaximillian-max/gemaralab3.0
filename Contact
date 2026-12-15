@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Gemara Lab</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #f3f3eb;
+    color: #173b32;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #173b32;
+    color: white;
+    padding: 36px 4%;
+}
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+main {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 20px;
+}
+.contact-card {
+    background: white;
+    border: 1px solid #d8ddd7;
+    border-radius: 16px;
+    padding: 28px;
+}
+h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c7cec8;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+button, .back {
+    display: inline-block;
+    background: #235746;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+button {
+    margin-top: 22px;
+}
+button:hover, .back:hover {
+    background: #173b32;
+}
+a {
+    color: #235746;
+}
+.note {
+    font-size: 14px;
+    color: #64736b;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <small>TALMUDIC ARAMAIC</small>
+    <h1>Gemara Lab · תלמוד</h1>
+    <p>Build fluency in Jewish Babylonian Aramaic,
+    one lesson at a time.</p>
+</header>
+
+<main>
+
+<a class="back" href="index.html">
+    ← Back to learning
+</a>
+
+<h2>Contact Us</h2>
+
+<div class="contact-card">
+
+<p>Help us improve Gemara Lab! We welcome
+feedback, corrections, questions and suggestions.</p>
+
+<form id="contactForm">
+
+<label for="name">Your name</label>
+<input id="name" type="text" required>
+
+<label for="email">Your email</label>
+<input id="email" type="email" required>
+
+<label for="subject">What can we help you with?</label>
+<select id="subject">
+    <option>General feedback</option>
+    <option>Report a translation error</option>
+    <option>Report a grammar error</option>
+    <option>Suggest vocabulary</option>
+    <option>Suggest a feature</option>
+    <option>Technical support</option>
+    <option>Other</option>
+</select>
+
+<label for="message">Your message</label>
+<textarea id="message" required></textarea>
+
+<button type="submit">Send message</button>
+
+<p class="note">
+This will open your email application
+with your message ready to send.
+</p>
+
+</form>
+
+<hr>
+
+<p>You can also email us directly at:</p>
+
+<a href="mailto:gemaralabsupport@gmail.com">
+gemaralabsupport@gmail.com
+</a>
+
+</div>
+</main>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const subject =
+        document.getElementById("subject").value;
+
+    const message =
+        document.getElementById("message").value;
+
+    const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        message;
+
+    window.location.href =
+        "mailto:gemaralabsupport@gmail.com" +
+        "?subject=" +
+        encodeURIComponent("Gemara Lab: " + subject) +
+        "&body=" + encodeURIComponent(body);
+});
+</script>
+
+</body>
+</html>
