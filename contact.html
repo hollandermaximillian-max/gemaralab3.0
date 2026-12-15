@@ -7,92 +7,191 @@
 <title>Contact | Gemara Lab</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
-    background: #f3f3eb;
-    color: #173b32;
-    font-family: Arial, sans-serif;
+    background: #f6f5ef;
+    color: #193d36;
+    font: 16px system-ui, sans-serif;
 }
+
 header {
-    background: #173b32;
+    background: #183d35;
     color: white;
-    padding: 36px 4%;
+    padding: 26px 20px;
 }
-header h1 {
-    font-family: Georgia, serif;
-    font-size: 36px;
+
+header > div {
+    max-width: 850px;
+    margin: auto;
 }
+
+header small {
+    color: #d6e5d9;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font: bold 38px Georgia;
+    margin: 8px 0;
+}
+
+h2 {
+    font: bold 26px Georgia;
+}
+
+p {
+    line-height: 1.55;
+}
+
 main {
-    max-width: 750px;
-    margin: 30px auto;
-    padding: 20px;
+    max-width: 850px;
+    margin: auto;
+    padding: 20px 12px 40px;
 }
+
 .contact-card {
     background: white;
-    border: 1px solid #d8ddd7;
+    border: 1px solid #dce3d9;
     border-radius: 16px;
     padding: 28px;
 }
-h2 {
-    font-family: Georgia, serif;
-    font-size: 28px;
-}
+
 label {
     display: block;
     margin-top: 18px;
     margin-bottom: 8px;
     font-weight: bold;
 }
+
 input, select, textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #c7cec8;
-    border-radius: 8px;
+    border: 1px solid #bbcabe;
+    border-radius: 9px;
     font: inherit;
+    color: #193d36;
     background: white;
 }
+
 textarea {
     min-height: 150px;
     resize: vertical;
 }
+
 button, .back {
     display: inline-block;
-    background: #235746;
+    background: #235a48;
     color: white;
     padding: 13px 22px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     text-decoration: none;
-    font-size: 16px;
+    font: inherit;
     cursor: pointer;
 }
+
 button {
     margin-top: 22px;
 }
+
 button:hover, .back:hover {
-    background: #173b32;
+    background: #183d35;
 }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 a {
-    color: #235746;
+    color: #235a48;
 }
+
 .note {
     font-size: 14px;
-    color: #64736b;
-    line-height: 1.5;
+    color: #60736b;
 }
+
+hr {
+    border: 0;
+    border-top: 1px solid #dce3d9;
+    margin: 25px 0;
+}
+
+.success {
+    background: #dcefd9;
+    color: #235a48;
+    border: 1px solid #a7cba1;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.success h3 {
+    font: bold 24px Georgia;
+    margin-top: 0;
+}
+
+.error {
+    background: #f8ded8;
+    color: #8b3026;
+    border: 1px solid #e2b0a6;
+    border-radius: 9px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+footer {
+    max-width: 850px;
+    margin: auto;
+    padding: 24px 12px;
+    text-align: center;
+    color: #60736b;
+    font-size: 14px;
+    border-top: 1px solid #dce3d9;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid #b58b45;
+    outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+    .contact-card {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <small>TALMUDIC ARAMAIC</small>
-    <h1>Gemara Lab · תלמוד</h1>
-    <p>Build fluency in Jewish Babylonian Aramaic,
-    one lesson at a time.</p>
+    <div>
+        <small>TALMUDIC ARAMAIC</small>
+        <h1>Gemara Lab · תלמוד</h1>
+        <p>Build fluency in Jewish Babylonian Aramaic,
+        one lesson at a time.</p>
+    </div>
 </header>
 
 <main>
@@ -105,80 +204,209 @@ a {
 
 <div class="contact-card">
 
-<p>Help us improve Gemara Lab! We welcome
-feedback, corrections, questions and suggestions.</p>
-
-<form id="contactForm">
-
-<label for="name">Your name</label>
-<input id="name" type="text" required>
-
-<label for="email">Your email</label>
-<input id="email" type="email" required>
-
-<label for="subject">What can we help you with?</label>
-<select id="subject">
-    <option>General feedback</option>
-    <option>Report a translation error</option>
-    <option>Report a grammar error</option>
-    <option>Suggest vocabulary</option>
-    <option>Suggest a feature</option>
-    <option>Technical support</option>
-    <option>Other</option>
-</select>
-
-<label for="message">Your message</label>
-<textarea id="message" required></textarea>
-
-<button type="submit">Send message</button>
-
-<p class="note">
-This will open your email application
-with your message ready to send.
+<p>
+    Help us improve Gemara Lab! We welcome feedback,
+    corrections, questions and suggestions.
 </p>
 
+<form
+    id="contactForm"
+    action="https://formspree.io/f/xljnnkvo"
+    method="POST"
+>
+
+    <label for="name">Your name</label>
+    <input
+        id="name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+    >
+
+    <label for="email">Your email</label>
+    <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+    >
+
+    <label for="subject">
+        What can we help you with?
+    </label>
+
+    <select id="subject" name="subject">
+        <option>General feedback</option>
+        <option>Report a translation error</option>
+        <option>Report a grammar error</option>
+        <option>Suggest vocabulary</option>
+        <option>Suggest a feature</option>
+        <option>Technical support</option>
+        <option>Other</option>
+    </select>
+
+    <label for="message">Your message</label>
+
+    <textarea
+        id="message"
+        name="message"
+        placeholder="How can we help?"
+        required
+    ></textarea>
+
+    <!-- Hidden spam protection field -->
+
+    <input
+        type="text"
+        name="_gotcha"
+        tabindex="-1"
+        autocomplete="off"
+        hidden
+    >
+
+    <button type="submit" id="submitButton">
+        Send message
+    </button>
+
+    <p class="note">
+        Your email address will be used to respond
+        to your message.
+    </p>
+
 </form>
+
+<div
+    id="successMessage"
+    class="success"
+    role="status"
+    tabindex="-1"
+    hidden
+>
+
+    <h3>✓ Message submitted successfully!</h3>
+
+    <p>
+        Thank you for contacting Gemara Lab.
+        We appreciate your feedback and will get
+        back to you as soon as possible.
+    </p>
+
+    <a class="back" href="index.html">
+        Back to learning
+    </a>
+
+    <button type="button" id="anotherMessage">
+        Send another message
+    </button>
+
+</div>
+
+<div
+    id="errorMessage"
+    class="error"
+    role="alert"
+    hidden
+>
+    We couldn't send your message. Please try again
+    or email us directly at
+    gemaralabsupport@gmail.com.
+</div>
 
 <hr>
 
 <p>You can also email us directly at:</p>
 
 <a href="mailto:gemaralabsupport@gmail.com">
-gemaralabsupport@gmail.com
+    gemaralabsupport@gmail.com
 </a>
 
 </div>
+
 </main>
 
+<footer>
+    Gemara Lab · Talmudic Aramaic
+</footer>
+
 <script>
-document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
+
+const form = document.getElementById("contactForm");
+
+const submitButton =
+    document.getElementById("submitButton");
+
+const successMessage =
+    document.getElementById("successMessage");
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+const anotherMessage =
+    document.getElementById("anotherMessage");
+
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const name =
-        document.getElementById("name").value;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
 
-    const email =
-        document.getElementById("email").value;
+    successMessage.hidden = true;
+    errorMessage.hidden = true;
 
-    const subject =
-        document.getElementById("subject").value;
+    try {
 
-    const message =
-        document.getElementById("message").value;
+        const response = await fetch(form.action, {
 
-    const body =
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n\n" +
-        message;
+            method: "POST",
 
-    window.location.href =
-        "mailto:gemaralabsupport@gmail.com" +
-        "?subject=" +
-        encodeURIComponent("Gemara Lab: " + subject) +
-        "&body=" + encodeURIComponent(body);
+            body: new FormData(form),
+
+            headers: {
+                "Accept": "application/json"
+            }
+
+        });
+
+        if (response.ok) {
+
+            form.reset();
+            form.hidden = true;
+
+            successMessage.hidden = false;
+            successMessage.focus();
+
+        } else {
+
+            errorMessage.hidden = false;
+
+        }
+
+    } catch (error) {
+
+        errorMessage.hidden = false;
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Send message";
+
+    }
+
 });
+
+anotherMessage.addEventListener("click", function() {
+
+    successMessage.hidden = true;
+    errorMessage.hidden = true;
+    form.hidden = false;
+
+    document.getElementById("name").focus();
+
+});
+
 </script>
 
 </body>
